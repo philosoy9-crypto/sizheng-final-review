@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中国近现代史纲要 · 红黑重点在线刷题站（141题定制版）</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="返回刷题总览">
+        <div class="brand-seal" aria-hidden="true">史纲</div>
+        <div class="brand-text">
+          <span class="brand-title">中国近现代史纲要 · 在线刷题站</span>
+          <span class="brand-sub">106页红黑批注精炼 · 141道定制题库</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-btn active" data-view="dashboard"><span>🏛️</span><span>总览</span></button>
+        <button class="nav-btn" data-view="practice"><span>📝</span><span>刷题场</span></button>
+        <button class="nav-btn" data-view="essays"><span>🔥</span><span>四大压轴题</span></button>
+        <button class="nav-btn" data-view="architecture"><span>🗺️</span><span>考点架构</span></button>
+        <button class="nav-btn" data-view="mock"><span>🎯</span><span>模拟考</span></button>
+        <button class="nav-btn" data-view="wrong">
+          <span>📕</span><span>错题本</span>
+          <span class="nav-badge" id="wrongBadge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="icon-btn sibling-link" href="../index.html" title="切换到毛概期末复习站">📚 毛概站</a>
+        <button class="icon-btn" id="openSearchBtn" title="全局搜索 (Ctrl+K)">
+          <span>🔍</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="切换护眼夜间模式">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="view active" id="view-dashboard"></section>
+    <section class="view" id="view-practice"></section>
+    <section class="view" id="view-essays"></section>
+    <section class="view" id="view-architecture"></section>
+    <section class="view" id="view-mock"></section>
+    <section class="view" id="view-wrong"></section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>《中国近现代史纲要（2023年版）》红黑批注定制刷题站</strong>
+        <span class="footer-sep">·</span>
+        <span>38 组红笔核心双题 + 61 组黑笔考点 + 4 大指定专题压轴题 = 141 题</span>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">切换至《毛概》期末复习站</a>
+        <button class="text-link danger" id="resetProgressBtn">重置全部刷题进度</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="searchModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-card search-modal-card">
+      <div class="search-input-wrap">
+        <span>🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="搜索史纲知识点、页码、人名、条约或题目（如：资本输出、P135、长征精神、四马分肥）..." autocomplete="off" />
+        <button class="modal-close" id="closeSearchModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data-jds.js"></script>
+  <script src="js/app-jds.js"></script>
+</body>
+</html>

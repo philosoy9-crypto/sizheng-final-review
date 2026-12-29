@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北方工业大学 · 毛概期末复习站（课堂53页原件 + 马院大纲全题型）</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Navigation Header -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" title="返回考情总览">
+        <div class="brand-seal" aria-hidden="true">毛概</div>
+        <div class="brand-text">
+          <span class="brand-title">北方工业大学 · 毛概期末复习站</span>
+          <span class="brand-sub">课程码 7067421 · 课堂 53 页原件全覆盖</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <button class="nav-btn active" data-view="dashboard">
+          <span class="nav-ico">🏛️</span><span>考情总览</span>
+        </button>
+        <button class="nav-btn" data-view="notes">
+          <span class="nav-ico">📖</span><span>考点精读</span>
+        </button>
+        <button class="nav-btn" data-view="flashcards">
+          <span class="nav-ico">🃏</span><span>闪卡抽背</span>
+        </button>
+        <button class="nav-btn" data-view="quiz">
+          <span class="nav-ico">📝</span><span>刷题练兵</span>
+          <span class="nav-badge" id="wrongBadge" hidden>0</span>
+        </button>
+        <button class="nav-btn" data-view="compare">
+          <span class="nav-ico">🧭</span><span>速记矩阵</span>
+        </button>
+        <button class="nav-btn" data-view="gallery">
+          <span class="nav-ico">🖼️</span><span>课堂原图</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="icon-btn" href="jds/index.html" title="切换到中国近现代史纲要刷题站" style="font-weight:600; color:var(--crimson); border-color:var(--crimson-border); background:var(--crimson-soft); text-decoration:none;">📘 史纲站</a>
+        <button class="icon-btn" id="openSearchBtn" title="全局搜索 (Ctrl+K)">
+          <span>🔍</span><span class="btn-label">搜索</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" title="切换护眼夜间模式">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="app-main" id="appMain">
+    <!-- View 1: Dashboard -->
+    <section class="view active" id="view-dashboard"></section>
+
+    <!-- View 2: Study Notes & Cloze Mode -->
+    <section class="view" id="view-notes"></section>
+
+    <!-- View 3: Active Recall Flashcards -->
+    <section class="view" id="view-flashcards"></section>
+
+    <!-- View 4: Quiz & NCUT Mock Exam -->
+    <section class="view" id="view-quiz"></section>
+
+    <!-- View 5: Cheat Sheets, Timeline & Leader Match -->
+    <section class="view" id="view-compare"></section>
+
+    <!-- View 6: 53-Slide Photo Gallery -->
+    <section class="view" id="view-gallery"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>北方工业大学《毛泽东思想和中国特色社会主义理论体系概论》期末复习辅助站</strong>
+        <span class="footer-sep">·</span>
+        <span>依据本学期 53 页课堂考点 PPT 与马院官方教学大纲（7067421）整理</span>
+      </div>
+      <div class="footer-links">
+        <a href="jds/index.html">切换至《中国近现代史纲要》刷题站</a>
+        <a href="https://ma.ncut.edu.cn/info/1051/1687.htm" target="_blank" rel="noopener">马院教学大纲</a>
+        <a href="https://ma.ncut.edu.cn/" target="_blank" rel="noopener">北工大马院官网</a>
+        <a href="https://www.ncut.edu.cn/" target="_blank" rel="noopener">北方工业大学官网</a>
+        <button class="text-link danger" id="resetProgressBtn">重置学习记录</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide Image Lightbox Modal -->
+  <div class="modal-backdrop" id="slideModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-card slide-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="pill pill-red" id="slideModalBadge">PPT P01</span>
+          <h3 id="slideModalTitle">幻灯片标题</h3>
+        </div>
+        <div class="modal-header-actions">
+          <button class="btn btn-sm btn-ghost" id="slidePrevBtn" title="上一页 (←)">← 上一页</button>
+          <button class="btn btn-sm btn-ghost" id="slideNextBtn" title="下一页 (→)">下一页 →</button>
+          <button class="btn btn-sm btn-ghost" id="slideZoomBtn" title="切换放大">🔍 放大</button>
+          <button class="modal-close" id="closeSlideModal" aria-label="关闭">✕</button>
+        </div>
+      </div>
+      <div class="slide-modal-body" id="slideModalBody">
+        <img id="slideModalImg" src="" alt="课堂PPT原图" />
+      </div>
+      <div class="slide-modal-footer">
+        <p id="slideModalSummary"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="searchModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-card search-modal-card">
+      <div class="search-input-wrap">
+        <span class="search-ico">🔍</span>
+        <input type="text" id="globalSearchInput" placeholder="搜索知识点、口诀、人名、年份、题目或 PPT 页码（如：四马分肥、陈云、1954、辨析）..." autocomplete="off" />
+        <button class="modal-close" id="closeSearchModal" aria-label="关闭">✕</button>
+      </div>
+      <div class="search-results" id="globalSearchResults">
+        <div class="search-empty">输入关键词即时检索全部 53 页 PPT 考点、102 道全题型题库、20 个时间轴节点与领导人思想配对</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data & Logic Scripts (works cleanly via both file:// and HTTP) -->
+  <script src="js/data-chapters.js"></script>
+  <script src="js/data-compare.js"></script>
+  <script src="js/data-questions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
